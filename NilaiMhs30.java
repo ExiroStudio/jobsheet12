@@ -6,9 +6,10 @@ public class NilaiMhs30 {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
         String ulang = "";
+        int jmlMhs = 0, jmlLulus = 0, jmlTdkLulus = 0;
         do {
             ulang = "";
-            String nama,status;
+            String nama, status;
             double[] nilaiTugas = new double[5];
             double nilaiKuis, UTS, UAS, NA, rata2Tugas, totalTugas = 0;
 
@@ -27,14 +28,24 @@ public class NilaiMhs30 {
             NA = hitungNilaiAkhir(nilaiKuis, UTS, UAS, rata2Tugas);
             status = tentukanStatus(NA);
 
-            System.out.println("Nama\t     : " + nama);
-            System.out.println("Nilai Akhir  : " + NA);
-            System.out.println("Status\t     : " + status);
+            System.out.printf("%-11s : %s%n", "Nama", nama);
+            System.out.printf("%-11s : %s%n", "Nilai Akhir", NA);
+            System.out.printf("%-11s : %s%n", "Status", status);
 
-            System.out.println("Tambah mahasiswa? (y/t)");
+            jmlMhs++;
+            if (status.equalsIgnoreCase("lulus")) {
+                jmlLulus++;
+            } else {
+                jmlTdkLulus++;
+            }
+
+            System.out.print("Tambah mahasiswa? (y/t)");
             sc.nextLine();
             ulang = sc.nextLine();
         } while (ulang.equalsIgnoreCase("y"));
+        System.out.printf("%-18s : %s%n", "Jumlah Mahasiswa", jmlMhs);
+        System.out.printf("%-18s : %s%n", "Jumlah Lulus", jmlLulus);
+        System.out.printf("%-18s : %s%n", "Jumlah Tidak Lulus", jmlTdkLulus);
         sc.close();
     }
 
@@ -54,7 +65,7 @@ public class NilaiMhs30 {
         return (nilaiKuis * 0.35) + (UTS * 0.15) + (UAS * 0.30) + (rata2Tugas * 0.20);
     }
 
-    static String tentukanStatus(double NA){
+    static String tentukanStatus(double NA) {
         return NA > 50 ? "LULUS" : "TIDAK LULUS";
     }
 }
