@@ -21,7 +21,7 @@ public class Pegawai_30 {
             sc.nextLine();
             listPegawai[i] = sc.nextLine();
             for (int j = 0; j < jamKerja[i].length;) {
-                System.out.print("Masukkan jam kerja ke-" + (j + 1) + " : ");
+                System.out.print("Masukkan jam kerja hari ke-" + (j + 1) + " : ");
                 jamKerja[i][j] = sc.nextInt();
                 if (jamKerja[i][j] < 0 || jamKerja[i][j] > 12) {
                     System.out.println("Jam tidak valid, ulangi!");
@@ -30,5 +30,20 @@ public class Pegawai_30 {
                 j++;
             }
         }
+
+    }
+
+    static int cariJamTerbanyak(int[] jamKerja) {
+        int terbanyak = -1;
+        for (int jam : jamKerja) {
+            if (terbanyak < jam) {
+                terbanyak = jam;
+            }
+        }
+        return terbanyak;
+    }
+
+    static String tentukanStatusLembur(int totalJam) {
+        return totalJam > 40 ? "LEMBUR" : "TIDAK LEMBUR";
     }
 }
