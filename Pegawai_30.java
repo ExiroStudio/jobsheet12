@@ -15,6 +15,8 @@ public class Pegawai_30 {
         } while (jmlPegawai < 0);
         String[] listPegawai = new String[jmlPegawai];
         int[][] jamKerja = new int[jmlPegawai][5];
+        int[] totalJamPegawai = new int[jmlPegawai];
+        int[] totalPerKolom = new int[5];
 
         for (int i = 0; i < listPegawai.length; i++) {
             System.out.print("Masukkan nama pegawai ke-" + (i + 1) + " : ");
@@ -27,10 +29,43 @@ public class Pegawai_30 {
                     System.out.println("Jam tidak valid, ulangi!");
                     continue;
                 }
+                totalJamPegawai[i] += jamKerja[i][j];
+                totalPerKolom[j] += jamKerja[i][j];
                 j++;
             }
         }
 
+        for (int i = 0; i < jamKerja.length; i++) {
+            System.out.printf("%s : total %s, terbanyak %s, %s%n", listPegawai[i], totalJamPegawai[i],
+                    cariJamTerbanyak(jamKerja[i]), tentukanStatusLembur(totalJamPegawai[i]));
+        }
+        System.out.printf("Total per kolom (hari 1-5): %s - hari tertinggi adalah hari %s%n",
+                tampilkanKolom(totalPerKolom), cariHariTertinggi(totalPerKolom));
+        sc.close();
+    }
+
+    static String tampilkanKolom(int[] kolom) {
+        String tampilan = "";
+        for (int k : kolom) {
+            if (tampilan == "") {
+                tampilan = "" + k;
+            } else {
+                tampilan = tampilan + ", " + k;
+            }
+        }
+        return tampilan;
+    }
+
+    static int cariHariTertinggi(int[] hari) {
+        int terbanyak = -1;
+        int indexTertinggi = -1;
+        for (int i = 0; i < hari.length; i++) {
+            if (terbanyak < hari[i]) {
+                terbanyak = hari[i];
+                indexTertinggi = i;
+            }
+        }
+        return indexTertinggi + 1;
     }
 
     static int cariJamTerbanyak(int[] jamKerja) {
