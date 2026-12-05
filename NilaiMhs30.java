@@ -8,18 +8,31 @@ public class NilaiMhs30 {
         String ulang = "";
         do {
             ulang = "";
-            String nama;
+            String nama,status;
             double[] nilaiTugas = new double[5];
-            double nilaiKuis, UTS, UAS;
-            
+            double nilaiKuis, UTS, UAS, NA, rata2Tugas, totalTugas = 0;
+
+            System.out.print("Masukkan nama mahasiswa : ");
+            nama = sc.nextLine();
+
             for (int i = 0; i < nilaiTugas.length; i++) {
-                nilaiTugas[i] = inputNilai("Tugas ke-" + i, sc);
+                nilaiTugas[i] = inputNilai("Tugas ke-" + (i + 1), sc);
+                totalTugas += nilaiTugas[i];
             }
+            rata2Tugas = totalTugas / nilaiTugas.length;
             nilaiKuis = inputNilai("Kuis", sc);
             UTS = inputNilai("UTS", sc);
             UAS = inputNilai("UAS", sc);
 
+            NA = hitungNilaiAkhir(nilaiKuis, UTS, UAS, rata2Tugas);
+            status = tentukanStatus(NA);
+
+            System.out.println("Nama\t     : " + nama);
+            System.out.println("Nilai Akhir  : " + NA);
+            System.out.println("Status\t     : " + status);
+
             System.out.println("Tambah mahasiswa? (y/t)");
+            sc.nextLine();
             ulang = sc.nextLine();
         } while (ulang.equalsIgnoreCase("y"));
         sc.close();
@@ -35,5 +48,13 @@ public class NilaiMhs30 {
             }
         } while (nilai < 0 || nilai > 100);
         return nilai;
+    }
+
+    static double hitungNilaiAkhir(double nilaiKuis, double UTS, double UAS, double rata2Tugas) {
+        return (nilaiKuis * 0.35) + (UTS * 0.15) + (UAS * 0.30) + (rata2Tugas * 0.20);
+    }
+
+    static String tentukanStatus(double NA){
+        return NA > 50 ? "LULUS" : "TIDAK LULUS";
     }
 }
